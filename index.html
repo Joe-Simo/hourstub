@@ -1,16 +1,65 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6827261514">
-<title>Hourstub: hours and pay tracker</title>
-<meta name="description" content="Hourstub tracks your work hours, overtime, and tips and estimates your pay period earnings. No account, no ads.">
-<link rel="stylesheet" href="./style.css"><style>.app-download{display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:12px;background:#213858;color:#fff;font:600 1rem/1.4 system-ui,sans-serif;text-decoration:none;text-align:center}.app-download:hover{text-decoration:underline}.app-download:focus-visible{outline:3px solid currentColor;outline-offset:-6px;text-decoration:underline}</style>
+<link rel="canonical" href="https://joe-simo.github.io/hourstub/">
+<title>Hourstub | Work hours and pay tracker for iPhone</title>
+<meta name="description" content="Clock shifts and see a gross pay estimate with overtime and tips. One job is free, and Pro is an optional one-time purchase.">
+<style>:root{--bg:#eef5f3;--surface:#ffffff;--ink:#10201d;--muted:#48605a;--accent:#0c5f53;--on:#ffffff;--band:#dcede8;--line:#bcd8d1}@media(prefers-color-scheme:dark){:root{--bg:#0e1614;--surface:#182321;--ink:#eef7f4;--muted:#a9c0ba;--accent:#5fd0b8;--on:#0e1614;--band:#172825;--line:#2e4641}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999rem;background:var(--surface);padding:.75rem 1rem}.skip:focus{left:1rem;top:1rem;z-index:2}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;min-height:56px;font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;padding-top:.5rem;padding-bottom:3rem}
+h1{font-size:clamp(1.85rem,1.1rem + 3.6vw,3.9rem);line-height:1.06;margin:.25rem 0 .75rem;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.5rem);line-height:1.12;margin:0 0 1rem;text-wrap:balance}
+h3{font-size:1.25rem;margin:0 0 .5rem}p{margin:0 0 1rem;max-width:34rem}
+.lead{font-size:clamp(1rem,.9rem + .5vw,1.35rem);color:var(--muted)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.25rem;border-radius:12px;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none;text-align:center}
+.cta:hover{text-decoration:underline}
+.alt{display:flex;align-items:center;min-height:44px}
+.offer{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}.offer p{margin:0 0 .25rem}
+figure{margin:0;text-align:center}figure img{display:block;width:100%;max-width:21rem;height:auto;margin:0 auto;border-radius:2.4rem;border:1px solid var(--line);box-shadow:0 24px 48px -24px rgb(0 0 0/.45)}
+figcaption{font-size:.875rem;color:var(--muted);margin:.9rem auto 0;max-width:21rem}
+.stage{background:var(--band);padding:2rem 1rem 1.5rem;border-radius:32px}
+.story{background:var(--surface);border-block:1px solid var(--line);padding:3.5rem 0}
+.story .wrap{display:grid;gap:2.5rem}.story p{color:var(--muted)}
+.gallery{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));align-items:start}
+.pricing{padding-top:3.5rem;padding-bottom:1rem}
+.plans{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.plans>div{background:var(--surface);border:1px solid var(--line);padding:1.5rem}
+.plans ul{list-style:none;padding:0;margin:0}.plans li{padding:.3rem 0}
+.note{color:var(--muted);margin-top:1.5rem;max-width:44rem}
+.again{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;margin:1.5rem 0 1rem}.alt{font-size:.95rem}
+footer{padding-top:1.5rem;padding-bottom:3rem;color:var(--muted);font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:52rem){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:4rem;padding-top:2rem;padding-bottom:4.5rem}.story .wrap{grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}}
+@media(max-width:22rem){.wrap{padding:0 1rem}}
+.stage{border-radius:999px 999px 32px 32px}.cta{border-radius:999px}.plans>div{border-radius:28px}</style>
 </head>
-<body><main>
-<header><a href="./">Hourstub</a></header>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header class="wrap"><a class="brand" href="./">Hourstub</a></header>
+<main id="main" tabindex="-1">
+<div class="hero wrap">
+<div>
 <h1>Know what you earned this pay period.</h1>
-<p class="lead">Clock in, take breaks, clock out. Hourstub adds up your hours, overtime, and tips and shows a gross pay estimate for the current pay period.</p>
-<p><a class="app-download" href="https://apps.apple.com/app/id6827261514">Get Hourstub on the App Store</a></p>
-<p>One job is free with no time limit. Hourstub Pro is a one-time purchase. No account. No ads. No tracking. Your shifts stay on your iPhone.</p>
-<nav><a href="support/">Support</a><a href="privacy/">Privacy Policy</a></nav>
-<footer>&copy; 2026 Joseph Simo</footer>
-</main></body></html>
+<p class="lead">Clock in, take breaks, clock out. Hourstub adds up hours, overtime and tips into a gross pay estimate before taxes.</p>
+<a class="cta" href="https://apps.apple.com/app/id6827261514">View Hourstub on the App Store</a>
+
+<div class="offer"><p><strong>Free tracks one job, including overtime and tips.</strong></p><p>Pro adds more jobs, widgets and CSV export.</p></div>
+</div>
+<div class="stage"><figure><img src="shots/home-440.png" srcset="shots/home-440.png 440w, shots/home-880.png 880w" sizes="(min-width: 25rem) 21rem, 85vw" width="440" height="956" fetchpriority="high" alt="Hourstub on the clock at 3 hours 27 minutes, with break and clock out controls and a pay period estimate of 350 dollars and 64 cents"><figcaption>Sample shift in Hourstub. The clock, pay period and tips are part of the free app.</figcaption></figure></div>
+</div>
+<section class="story" aria-labelledby="proof"><div class="wrap">
+<div><h2 id="proof">Tips and tip-out on every shift</h2><p>Record cash tips, card tips and what you share with other staff. The shift shows what you keep.</p><p>Fix a missed punch by editing the start, end or unpaid break. Check the estimate against your official pay stub.</p></div>
+<div class="gallery"><figure><img src="shots/editor-440.png" srcset="shots/editor-440.png 440w, shots/editor-880.png 880w" sizes="(min-width: 25rem) 21rem, 85vw" width="440" height="956" loading="lazy" alt="Hourstub shift editor with a 7:00 to 3:30 shift, a 30 minute break, cash tips, card tips and tip-out"><figcaption>Sample shift. Tip tracking is part of the free app.</figcaption></figure><figure><img src="shots/jobs-440.png" srcset="shots/jobs-440.png 440w, shots/jobs-880.png 880w" sizes="(min-width: 25rem) 21rem, 85vw" width="440" height="956" loading="lazy" alt="Hourstub jobs list with a cafe job and a delivery job, each with its own hourly rate"><figcaption>Sample jobs. A second job needs Hourstub Pro.</figcaption></figure></div>
+</div></section>
+<section class="pricing wrap" aria-labelledby="plans"><h2 id="plans">Free and Pro</h2>
+<div class="plans"><div><h3>Free</h3><ul><li>One job</li><li>Every shift and pay period</li><li>Overtime</li><li>Cash tips, card tips and tip-out</li></ul></div><div><h3>Pro, a one-time purchase</h3><ul><li>More than one job</li><li>Home Screen and Lock Screen widgets</li><li>Lock Screen Live Activity</li><li>Siri</li><li>CSV export</li></ul></div></div>
+<p class="note">No account. No ads. No tracking. Your shifts are stored on your device. Device backups and exported files can hold copies.</p>
+<div class="again"><a class="cta" href="https://apps.apple.com/app/id6827261514">View Hourstub on the App Store</a></div>
+</section>
+</main>
+<footer class="wrap"><nav aria-label="Help and privacy"><a href="support/">Support</a><a href="privacy/">Privacy Policy</a></nav>&copy; 2026 Joseph Simo</footer>
+</body></html>
